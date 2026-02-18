@@ -1,0 +1,915 @@
+Current Mongosh Log ID: 69942ec5cf7a25fa5a4d7941
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.3.9
+Using MongoDB:          8.0.4
+Using Mongosh:          2.3.9
+mongosh 2.7.0 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-02-17T12:14:25.701+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin      40.00 KiB
+collegedb  24.00 KiB
+config     72.00 KiB
+data       48.00 KiB
+local      88.00 KiB
+simple      8.00 KiB
+test> use collegedb
+switched to db collegedb
+collegedb> db
+collegedb
+collegedb> show dbs
+admin       40.00 KiB
+collegedb   24.00 KiB
+config     108.00 KiB
+data        48.00 KiB
+local       88.00 KiB
+simple       8.00 KiB
+collegedb> use college
+switched to db college
+college> show dbs
+admin       40.00 KiB
+collegedb   24.00 KiB
+config     108.00 KiB
+data        48.00 KiB
+local       88.00 KiB
+simple       8.00 KiB
+college> use collegedb
+switched to db collegedb
+collegedb> show collections
+courseinfo
+studentinfo
+teacherinfo
+collegedb> db
+collegedb
+collegedb> db.studentinfo
+collegedb.studentinfo
+collegedb> db.studentinfo.insertOne({name:"Rohit",age:20,cgpa:8.5})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6994320bcf7a25fa5a4d7942')
+}
+collegedb> db.studentinfo.insertMany([{name:"sunil chetrry",age:20,cgpa:7.3},{name:"Apeksha",age:21,cgpa:8.3},{name:"dhoni",age:19,cgpa:9.4}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6994344bcf7a25fa5a4d7943'),
+    '1': ObjectId('6994344bcf7a25fa5a4d7944'),
+    '2': ObjectId('6994344bcf7a25fa5a4d7945')
+  }
+}
+collegedb> show collections
+courseinfo
+studentinfo
+teacherinfo
+collegedb> db.teacherinfo
+collegedb.teacherinfo
+collegedb> db.teacherinfo.insertOne({name:"gautam ghambir"age:45,subject:"head coach",exp:10})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:47)
+
+> 1 | db.teacherinfo.insertOne({name:"gautam ghambir"age:45,subject:"head coach",exp:10})
+    |                                                ^
+  2 |
+
+collegedb> db.teacherinfo.insertOne({name:"gautam ghambir",age:45,subject:"head coach",exp:10})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6994382fcf7a25fa5a4d7946')
+}
+collegedb> db.teacherinfo.insertMany([{name:"sachin",age:50,subject:"batting coach",exp:18},{name:"ravi sh",age:52,subject:"assistant coach",exp:15},{name:"anil k",age:49,subject:["phejo coach","bowling coach"],exp:20}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6994399ccf7a25fa5a4d7947'),
+    '1': ObjectId('6994399ccf7a25fa5a4d7948'),
+    '2': ObjectId('6994399ccf7a25fa5a4d7949')
+  }
+}
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find().limit(1)
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  }
+]
+collegedb> db.studentinfo.find().limit(3)
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  }
+]
+collegedb> db.studentinfo.find().sort({age:1})
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  },
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1})
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  }
+]
+collegedb> db.studentinfo.find({age:20})
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  }
+]
+collegedb> db.studentinfo.find({age:20},{name:true})
+[
+  { _id: ObjectId('6994320bcf7a25fa5a4d7942'), name: 'Rohit' },
+  { _id: ObjectId('6994344bcf7a25fa5a4d7943'), name: 'sunil chetrry' }
+]
+collegedb> db.studentinfo.find({age:20},{name:true,_id:false})
+[ { name: 'Rohit' }, { name: 'sunil chetrry' } ]
+collegedb> db.studentinfo.find({age:20},{name:true,age:true,_id:false})
+[ { name: 'Rohit', age: 20 }, { name: 'sunil chetrry', age: 20 } ]
+collegedb> show collections
+courseinfo
+studentinfo
+teacherinfo
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 45,
+    subject: 'head coach',
+    exp: 10
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 18
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach',
+    exp: 15
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 20
+  }
+]
+collegedb> db.teacherinfo
+collegedb.teacherinfo
+collegedb> db.teacherinfo.updateOne({name:"anil k"},{$set:{exp:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find({name:"anil k"})
+[
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 22
+  }
+]
+collegedb> db.teacherinfo.updateOne({},{$set:{exp:22,age:35}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 22
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 18
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach',
+    exp: 15
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 22
+  }
+]
+collegedb> db.teacherinfo.updateMany({},{$set:{exp:28}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb> db.teacherinfo.updateMany({name:"ravi sh"},{$unset:{exp:true,}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb> db.teacherinfo.updateMany({name:"ravi sh"},{$unset:{exp:true}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb> db.teacherinfo.updateMany({name:"ravi sh"},{$unset:{exp:28}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+
+test> show dbs
+admin       40.00 KiB
+collegedb  152.00 KiB
+config     108.00 KiB
+data        48.00 KiB
+local       88.00 KiB
+simple       8.00 KiB
+test> use collegedb
+switched to db collegedb
+collegedb> db
+collegedb
+collegedb> show collections
+courseinfo
+studentinfo
+teacherinfo
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find({name:"dhoni"})
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find({name:{$eg:"dhono"}})
+MongoServerError[BadValue]: unknown operator: $eg
+collegedb> db.studentinfo.find({name:{$eq:"dhono"}})
+
+collegedb> db.studentinfo.find({name:{$eq:"dhoni"}})
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find({age:{$gt:"dhoni"}})
+
+collegedb> db.studentinfo.find({age:{$gt:19}})
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  }
+]
+collegedb> db.studentinfo.find({age:{$gte:19,$lte:20}},{name:true,age:true,_id:false})
+[
+  { name: 'Rohit', age: 20 },
+  { name: 'sunil chetrry', age: 20 },
+  { name: 'dhoni', age: 19 }
+]
+collegedb> db.studentinfo.find({age:{$in:[19,20,24,28]}})
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find({$and:[{name:"dhoni"},{age:{$gte:19}}]})
+[
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.find({$or:[{name:"dhoni"},{age:{$not:{$lte:19}}}]})
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.studentinfo.deleteOne({age:[19]})
+{ acknowledged: true, deletedCount: 0 }
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6994320bcf7a25fa5a4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7943'),
+    name: 'sunil chetrry',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7944'),
+    name: 'Apeksha',
+    age: 21,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('6994344bcf7a25fa5a4d7945'),
+    name: 'dhoni',
+    age: 19,
+    cgpa: 9.4
+  }
+]
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb> db.teacherinfo.find({name:"ravi sh"}).explain('executionStats')
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'collegedb.teacherinfo',
+    parsedQuery: { name: { '$eq': 'ravi sh' } },
+    indexFilterSet: false,
+    planCacheShapeHash: '544F3E5C',
+    planCacheKey: 'B9363AF4',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'ravi sh' } },
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 31,
+    totalKeysExamined: 0,
+    totalDocsExamined: 4,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'ravi sh' } },
+      nReturned: 1,
+      executionTimeMillisEstimate: 0,
+      works: 5,
+      advanced: 1,
+      needTime: 3,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      direction: 'forward',
+      docsExamined: 4
+    }
+  },
+  queryShapeHash: 'E099B17047F470743788C2737096CFD713134C987236ADA7CF2BDA249C0035FB',
+  command: {
+    find: 'teacherinfo',
+    filter: { name: 'ravi sh' },
+    '$db': 'collegedb'
+  },
+  serverInfo: {
+    host: 'DESKTOP-A3L2A1A',
+    port: 27017,
+    version: '8.0.4',
+    gitVersion: 'bc35ab4305d9920d9d0491c1c9ef9b72383d31f9'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+collegedb> db.teacherinfo.find()
+[
+  {
+    _id: ObjectId('6994382fcf7a25fa5a4d7946'),
+    name: 'gautam ghambir',
+    age: 35,
+    subject: 'head coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7947'),
+    name: 'sachin',
+    age: 50,
+    subject: 'batting coach',
+    exp: 28
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7948'),
+    name: 'ravi sh',
+    age: 52,
+    subject: 'assistant coach'
+  },
+  {
+    _id: ObjectId('6994399ccf7a25fa5a4d7949'),
+    name: 'anil k',
+    age: 49,
+    subject: [ 'phejo coach', 'bowling coach' ],
+    exp: 28
+  }
+]
+collegedb>
+
+collegedb> db.teacherinfo.createIndex({name:1})
+name_1
+collegedb> db.teacherinfo.find({name:"ravi sh"}).explain('executionStats')
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'collegedb.teacherinfo',
+    parsedQuery: { name: { '$eq': 'ravi sh' } },
+    indexFilterSet: false,
+    planCacheShapeHash: '544F3E5C',
+    planCacheKey: 'EEE0759C',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { name: 1 },
+        indexName: 'name_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { name: [ '["ravi sh", "ravi sh"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 82,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 1,
+      executionTimeMillisEstimate: 53,
+      works: 2,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      docsExamined: 1,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 53,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        keyPattern: { name: 1 },
+        indexName: 'name_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { name: [ '["ravi sh", "ravi sh"]' ] },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  queryShapeHash: 'E099B17047F470743788C2737096CFD713134C987236ADA7CF2BDA249C0035FB',
+  command: {
+    find: 'teacherinfo',
+    filter: { name: 'ravi sh' },
+    '$db': 'collegedb'
+  },
+  serverInfo: {
+    host: 'DESKTOP-A3L2A1A',
+    port: 27017,
+    version: '8.0.4',
+    gitVersion: 'bc35ab4305d9920d9d0491c1c9ef9b72383d31f9'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+collegedb> db.teacherinfo.getIndexes()
+[wd-i-search: _
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { name: 1 }, name: 'name_1' }
+]
+collegedb> db.teacherinfo.dropIndexes("name_1")
+{ nIndexesWas: 2, ok: 1 }
+collegedb>
+
+
